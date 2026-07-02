@@ -1,0 +1,227 @@
+.section {
+  width: 100%;
+  padding: 120px 0;
+  background-color: var(--bg);
+}
+
+.container {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 4vw;
+}
+
+.header {
+  margin-bottom: 48px;
+  text-align: left;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: 48px;
+  font-weight: 300;
+  color: var(--text-primary);
+  margin-bottom: 16px;
+}
+
+.subtitle {
+  font-family: var(--font-body);
+  font-size: 16px;
+  color: var(--text-muted);
+}
+
+.accordionContainer {
+  display: flex;
+  height: 600px;
+  width: 100%;
+  gap: 16px;
+}
+
+.card {
+  position: relative;
+  height: 100%;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  cursor: pointer;
+  transform-origin: center center;
+}
+
+.active {
+  flex: 0 0 60%;
+}
+
+.inactive {
+  flex: 1;
+}
+
+.bgImage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform-origin: center center;
+}
+
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.4) 40%, rgba(0,0,0,0.8) 100%);
+  transition: opacity 0.5s ease;
+  opacity: 0.7;
+}
+
+.overlayActive {
+  opacity: 0.85;
+}
+
+.content {
+  position: relative;
+  z-index: 10;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 32px;
+}
+
+.topInfo {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.statusBadge {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(8px);
+  padding: 6px 16px;
+  border-radius: 50px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.bottomInfo {
+  display: flex;
+  flex-direction: column;
+}
+
+.projectTitle {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 400;
+  color: #fff;
+  margin-bottom: 8px;
+  white-space: nowrap;
+}
+
+.collapsedLocation {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.expandedDetails {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-top: 8px;
+}
+
+.locationPrice {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  padding-bottom: 16px;
+}
+
+.location {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-muted);
+}
+
+.price {
+  font-family: var(--font-display);
+  font-size: 24px;
+  color: var(--accent);
+}
+
+.description {
+  font-size: 15px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.8);
+  max-width: 80%;
+}
+
+.metrics {
+  display: flex;
+  gap: 24px;
+  margin-top: 8px;
+}
+
+.metric {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 14px;
+}
+
+.ctaButton {
+  margin-top: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--accent);
+  color: #111;
+  padding: 14px 28px;
+  border-radius: 2px;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 600;
+  width: fit-content;
+  transition: background 0.3s ease;
+}
+
+.ctaButton:hover {
+  background: var(--accent-hover);
+}
+
+@media (max-width: 1024px) {
+  .accordionContainer {
+    flex-direction: column;
+    height: auto;
+    gap: 12px;
+  }
+  
+  .card {
+    height: 120px;
+  }
+  
+  .active {
+    height: 480px;
+    flex: none;
+  }
+
+  .inactive {
+    flex: none;
+  }
+
+  .description {
+    max-width: 100%;
+  }
+
+  .projectTitle {
+    font-size: 24px;
+  }
+}

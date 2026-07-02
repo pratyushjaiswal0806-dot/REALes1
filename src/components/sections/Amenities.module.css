@@ -1,0 +1,126 @@
+.section {
+  background-color: var(--bg);
+}
+
+.masonryGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: 250px;
+  gap: 24px;
+}
+
+.card {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  height: 100%;
+}
+
+.tallCard {
+  grid-row: span 2;
+}
+
+.imageWrapper {
+  width: 100%;
+  height: 100%;
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card:hover .image {
+  transform: scale(1.08);
+}
+
+/* Overlay gradient: Starts dark at bottom, fades up. Diminishes opacity slightly on hover. */
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(26, 23, 20, 0) 40%,
+    rgba(26, 23, 20, 0.5) 75%,
+    rgba(26, 23, 20, 0.8) 100%
+  );
+  transition: background var(--transition-smooth);
+  pointer-events: none;
+}
+
+.card:hover .overlay {
+  background: linear-gradient(
+    to bottom,
+    rgba(26, 23, 20, 0) 30%,
+    rgba(26, 23, 20, 0.4) 70%,
+    rgba(26, 23, 20, 0.7) 100%
+  );
+}
+
+/* Content overlaid at bottom */
+.content {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 32px;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 300;
+  color: var(--text-on-dark);
+  margin-bottom: 4px;
+}
+
+.revealWrapper {
+  overflow: hidden;
+}
+
+.subtitle {
+  font-size: 13px;
+  color: rgba(245, 240, 235, 0.75);
+  line-height: 1.5;
+  margin-top: 8px;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: transform var(--transition-smooth), opacity var(--transition-smooth);
+}
+
+.card:hover .subtitle {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 992px) {
+  .masonryGrid {
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: 220px;
+  }
+}
+
+@media (max-width: 768px) {
+  .masonryGrid {
+    grid-template-columns: 1fr;
+    grid-auto-rows: 240px;
+  }
+  
+  .tallCard {
+    grid-row: auto;
+  }
+  
+  .subtitle {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

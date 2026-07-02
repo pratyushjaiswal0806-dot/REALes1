@@ -1,0 +1,145 @@
+.section {
+  background-color: var(--bg);
+  position: relative;
+  overflow: hidden;
+}
+
+.headerRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 48px;
+}
+
+.titleColumn {
+  display: flex;
+  flex-direction: column;
+}
+
+.label {
+  color: var(--accent);
+  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  margin-bottom: 12px;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: 48px;
+  font-weight: 300;
+  line-height: 1.15;
+  color: var(--text-primary);
+}
+
+.viewAllLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 600;
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 4px;
+  transition: all var(--transition-smooth);
+}
+
+.viewAllLink:hover {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+.arrowIcon {
+  transition: transform var(--transition-fast);
+}
+
+.viewAllLink:hover .arrowIcon {
+  transform: translateX(4px);
+}
+
+/* Carousel controls */
+.carouselWrapper {
+  position: relative;
+  width: 100%;
+}
+
+.carousel {
+  display: flex;
+  gap: 24px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  width: 100%;
+  padding-bottom: 20px; /* spacing for card shadows */
+}
+
+.cardWrapper {
+  flex: 0 0 calc(33.333% - 16px); /* 3 cards on screen */
+  scroll-snap-align: start;
+}
+
+.navButton {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-md);
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 20;
+  cursor: pointer;
+  transition: all var(--transition-smooth);
+}
+
+.navButton:hover {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: var(--text-on-dark);
+  transform: translateY(-50%) scale(1.05);
+}
+
+.leftBtn {
+  left: -24px;
+}
+
+.rightBtn {
+  right: -24px;
+}
+
+@media (max-width: 992px) {
+  .cardWrapper {
+    flex: 0 0 calc(50% - 12px); /* 2 cards on screen */
+  }
+  .leftBtn {
+    left: -12px;
+  }
+  .rightBtn {
+    right: -12px;
+  }
+  .title {
+    font-size: 36px;
+  }
+}
+
+@media (max-width: 768px) {
+  .headerRow {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .cardWrapper {
+    flex: 0 0 100%; /* 1 card on screen */
+  }
+  .navButton {
+    display: none; /* Hide scroll buttons on mobile, swipe is native */
+  }
+}

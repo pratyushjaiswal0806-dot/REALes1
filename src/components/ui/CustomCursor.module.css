@@ -1,0 +1,54 @@
+.cursorContainer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 99999;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.visible {
+  opacity: 1;
+}
+
+.innerCursor {
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  width: 8px;
+  height: 8px;
+  background-color: var(--accent);
+  border-radius: 50%;
+  transform: translate3d(var(--x, 0), var(--y, 0), 0) scale(1);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.outerCursor {
+  position: absolute;
+  top: -20px;
+  left: -20px;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  transform: translate3d(var(--x, 0), var(--y, 0), 0) scale(1);
+  transition: 
+    background-color 0.3s ease, 
+    border-color 0.3s ease, 
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Hover States */
+.innerHover {
+  opacity: 0;
+  transform: translate3d(var(--x, 0), var(--y, 0), 0) scale(0) !important;
+}
+
+.outerHover {
+  transform: translate3d(var(--x, 0), var(--y, 0), 0) scale(1.5) !important; /* 40px -> 60px */
+  background-color: rgba(139, 115, 85, 0.25);
+  border-color: transparent;
+}

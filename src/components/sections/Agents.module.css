@@ -1,0 +1,303 @@
+.section {
+  width: 100%;
+  background-color: var(--bg);
+  overflow: hidden;
+}
+
+/* Gerry King Spotlight Grid */
+.spotlightContainer {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 80px;
+  align-items: center;
+  margin-bottom: 120px;
+}
+
+.portraitColumn {
+  position: relative;
+  width: 100%;
+}
+
+.imageFrame {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  position: relative;
+  border: 1px solid var(--border);
+}
+
+.portraitImg {
+  width: 100%;
+  height: 120%; /* Offset height for parallax scrolling */
+  object-fit: cover;
+  filter: grayscale(100%) contrast(1.1);
+  transition: filter 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.portraitColumn:hover .portraitImg {
+  filter: grayscale(70%) contrast(1.05);
+}
+
+.portraitOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    to top,
+    rgba(13, 13, 13, 0.6) 0%,
+    rgba(13, 13, 13, 0) 50%
+  );
+  pointer-events: none;
+}
+
+.decorativeGoldBar {
+  position: absolute;
+  bottom: -20px;
+  right: -20px;
+  width: 60%;
+  height: 2px;
+  background-color: var(--accent);
+  z-index: 1;
+}
+
+.infoColumn {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: left;
+}
+
+.spotlightLabel {
+  font-family: var(--font-body);
+  font-size: 12px;
+  color: var(--accent);
+  letter-spacing: 0.25em;
+  margin-bottom: 16px;
+  font-weight: 500;
+}
+
+.spotlightName {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 5.5vw, 5.5rem);
+  color: var(--text-primary);
+  margin: 0 0 10px 0;
+  font-weight: 300;
+  line-height: 1.0;
+}
+
+.spotlightTitle {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.6rem;
+  color: var(--text-primary);
+  margin: 0 0 32px 0;
+  font-weight: 400;
+  opacity: 0.85;
+}
+
+.spotlightBio {
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.9;
+  margin-bottom: 24px;
+  font-weight: 300;
+}
+
+.spotlightBio:last-of-type {
+  font-style: italic;
+  color: var(--accent);
+  border-left: 2px solid var(--accent);
+  padding-left: 20px;
+}
+
+.spotlightContact {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 16px;
+  border-top: 1px solid var(--border);
+  padding-top: 24px;
+}
+
+.contactItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-body);
+  font-size: 12px;
+  color: var(--text-muted);
+  transition: color 0.3s ease;
+}
+
+.contactItem:hover {
+  color: var(--accent);
+}
+
+.contactItem svg {
+  color: var(--accent);
+}
+
+/* Secondary Advisory Team Section */
+.teamSection {
+  margin-top: 120px;
+  border-top: 1px solid var(--border);
+  padding-top: 100px;
+}
+
+.teamHeader {
+  margin-bottom: 60px;
+  max-width: 600px;
+  text-align: left;
+}
+
+.teamLabel {
+  font-family: var(--font-body);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--accent);
+  margin-bottom: 12px;
+  display: block;
+}
+
+.teamTitle {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  color: var(--text-primary);
+  margin: 0 0 16px 0;
+}
+
+.teamDesc {
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.8;
+}
+
+/* Team Cards Grid */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+
+.card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+  border-color: rgba(201, 169, 110, 0.3);
+}
+
+.cardImageContainer {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  position: relative;
+}
+
+.cardImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card:hover .cardImage {
+  transform: scale(1.06);
+}
+
+.cardOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    to top,
+    rgba(13, 13, 13, 0.4) 0%,
+    rgba(13, 13, 13, 0) 50%
+  );
+  pointer-events: none;
+}
+
+.cardContent {
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex-grow: 1;
+}
+
+.cardRole {
+  font-family: var(--font-body);
+  font-size: 10px;
+  color: var(--accent);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+.cardName {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  color: var(--text-primary);
+  margin: 0;
+  font-weight: 400;
+}
+
+.cardBio {
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.7;
+  font-weight: 300;
+}
+
+@media (max-width: 1024px) {
+  .spotlightContainer {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+  
+  .decorativeGoldBar {
+    display: none;
+  }
+  
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+}
+
+@media (max-width: 768px) {
+  .spotlightContainer {
+    gap: 32px;
+    margin-bottom: 80px;
+  }
+  
+  .teamSection {
+    margin-top: 80px;
+    padding-top: 60px;
+  }
+  
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  
+  .cardContent {
+    padding: 20px;
+  }
+}

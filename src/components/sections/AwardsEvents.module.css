@@ -1,0 +1,229 @@
+.section {
+  width: 100%;
+  background-color: var(--bg);
+  overflow: hidden;
+  position: relative;
+}
+
+.header {
+  text-align: center;
+  max-width: 650px;
+  margin: 0 auto 80px auto;
+}
+
+.label {
+  font-family: var(--font-body);
+  font-size: 12px;
+  letter-spacing: 0.25em;
+  color: var(--accent);
+  display: block;
+  margin-bottom: 12px;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 4vw, 3.5rem);
+  line-height: 1.1;
+  color: var(--text-primary);
+  margin: 0 0 16px 0;
+}
+
+.description {
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--text-secondary);
+}
+
+/* Timeline Vertical Layout */
+.timelineContainer {
+  position: relative;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 20px 0;
+}
+
+/* Central vertical dividing line */
+.timelineLine {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: linear-gradient(
+    180deg,
+    rgba(201, 169, 110, 0) 0%,
+    rgba(201, 169, 110, 0.3) 10%,
+    rgba(201, 169, 110, 0.3) 90%,
+    rgba(201, 169, 110, 0) 100%
+  );
+  transform: translateX(-50%);
+}
+
+.timelineItem {
+  position: relative;
+  width: 100%;
+  margin-bottom: 60px;
+  display: flex;
+}
+
+.timelineItem:last-child {
+  margin-bottom: 0;
+}
+
+.leftItem {
+  justify-content: flex-start;
+}
+
+.rightItem {
+  justify-content: flex-end;
+}
+
+/* Central Dot Node */
+.timelineDot {
+  position: absolute;
+  left: 50%;
+  top: 36px;
+  transform: translate(-50%, -50%);
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background-color: var(--bg);
+  border: 1px solid var(--accent);
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dotInner {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--accent);
+}
+
+/* Timeline Card */
+.card {
+  width: 45%;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  padding: 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  text-align: left;
+  transition: border-color 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card:hover {
+  border-color: rgba(201, 169, 110, 0.3);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
+}
+
+.cardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-body);
+  font-size: 11px;
+}
+
+.year {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--accent);
+  font-weight: 500;
+  letter-spacing: 0.05em;
+}
+
+.calendarIcon {
+  margin-bottom: 1px;
+}
+
+.category {
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.cardTitle {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  line-height: 1.3;
+  color: var(--text-primary);
+  margin: 0;
+  font-weight: 400;
+}
+
+.cardDesc {
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--text-secondary);
+  font-weight: 300;
+  margin: 0;
+}
+
+/* Badge Container style */
+.badgeContainer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.badgeIconWrapper {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(201, 169, 110, 0.05);
+  border: 1px solid rgba(201, 169, 110, 0.12);
+  color: var(--accent);
+}
+
+.badgeText {
+  font-family: var(--font-body);
+  font-size: 11px;
+  color: var(--text-primary);
+  font-weight: 500;
+  letter-spacing: 0.05em;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .timelineLine {
+    left: 20px;
+    transform: none;
+  }
+
+  .timelineItem {
+    justify-content: flex-start;
+    padding-left: 48px;
+    margin-bottom: 40px;
+  }
+
+  .timelineDot {
+    left: 20px;
+    top: 28px;
+  }
+
+  .card {
+    width: 100%;
+    padding: 24px;
+    gap: 12px;
+  }
+
+  .cardTitle {
+    font-size: 1.35rem;
+  }
+
+  .header {
+    margin-bottom: 48px;
+  }
+}

@@ -1,0 +1,136 @@
+.headerBanner {
+  position: relative;
+  height: 50vh;
+  min-height: 350px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  color: var(--text-on-dark);
+}
+
+.bannerBgWrapper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.bannerBgImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.bannerOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(26, 23, 20, 0.6); /* Dusk overlay */
+  z-index: 2;
+}
+
+.bannerContent {
+  position: relative;
+  z-index: 10;
+}
+
+.breadcrumbs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.breadcrumbLink {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  transition: color var(--transition-fast);
+}
+
+.breadcrumbLink:hover {
+  color: var(--text-on-dark);
+}
+
+.breadcrumbArrow {
+  color: var(--text-muted);
+}
+
+.breadcrumbActive {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.pageTitle {
+  font-family: var(--font-display);
+  font-size: 56px;
+  font-weight: 300;
+  line-height: 1.1;
+  margin-bottom: 12px;
+}
+
+.pageSubtitle {
+  font-size: 16px;
+  color: rgba(245, 240, 235, 0.8);
+  max-width: 600px;
+  line-height: 1.6;
+}
+
+/* Services Page list spacing */
+.servicesGrid {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Bottom CTA section */
+.bottomCta {
+  background-color: var(--bg-dark);
+  color: var(--text-on-dark);
+  padding: 100px 0;
+  text-align: center;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.ctaContent {
+  max-width: 700px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.ctaTitle {
+  font-family: var(--font-display);
+  font-size: 40px;
+  font-weight: 300;
+  line-height: 1.2;
+  margin-bottom: 16px;
+}
+
+.ctaSubtitle {
+  font-size: 16px;
+  color: var(--text-muted);
+  margin-bottom: 32px;
+  line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+  .headerBanner {
+    height: 40vh;
+    min-height: 280px;
+  }
+  .pageTitle {
+    font-size: 36px;
+  }
+  .ctaTitle {
+    font-size: 30px;
+  }
+}

@@ -1,0 +1,122 @@
+.section {
+  background-color: var(--surface);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.quoteWrapper {
+  max-width: 850px;
+  margin: 0 auto 100px;
+  text-align: center;
+  position: relative;
+}
+
+.quote {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 300;
+  line-height: 1.5;
+  color: var(--text-primary);
+  font-style: italic;
+}
+
+.quote em {
+  font-weight: 300;
+  color: var(--accent);
+}
+
+/* Grid layout: Asymmetrical 3-column setup on desktop */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+
+.gridItem {
+  height: 100%;
+}
+
+.imageItem {
+  grid-row: span 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.imageContainer {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 450px;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-slow);
+}
+
+.imageContainer:hover .image {
+  transform: scale(1.05);
+}
+
+.imageOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(26, 23, 20, 0.05);
+}
+
+/* Push second image down slightly to create organic offset */
+.imageOffset {
+  margin-top: 40px;
+}
+
+@media (max-width: 992px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .imageItem {
+    grid-row: auto;
+  }
+  
+  .imageContainer {
+    min-height: 350px;
+  }
+  
+  .imageOffset {
+    margin-top: 0;
+  }
+  
+  .quote {
+    font-size: 24px;
+  }
+}
+
+@media (max-width: 768px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  
+  .quoteWrapper {
+    margin-bottom: 60px;
+  }
+  
+  .quote {
+    font-size: 20px;
+    line-height: 1.6;
+  }
+  
+  /* Hide editorial images on mobile to focus on the cards */
+  .imageItem {
+    display: none;
+  }
+}
